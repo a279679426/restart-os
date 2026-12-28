@@ -1,81 +1,29 @@
-# 人生重启 OS / restart-os
+# 人生重启 OS
 
-简体中文 · [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-**将用户提供的个人经历和目标整理成反思与方向验证流程。**
+把一次职业选择拆成事实、假设和下一次小实验。用过去做过的事支撑能力判断，再用任务结果修正方向。
 
-AI-assisted reflection and direction planning prototype.
-
-用分层分析引擎生成待验证的方向和下一步行动，可按文档接入兼容的推理模型。
-
-## 项目入口
-
-[package.json](package.json)
-
-## 当前范围
-
-方向验证版，真实用户资料应保留在本地私有环境中。
-
----
-
-<!-- catalog-intro-end -->
-## 人生重启 OS · 方向验证版
-
-一个帮助18—32岁大学生和青年上班族“找到具体方向，再用30天现实实验验证”的个人决策与行动系统。当前产品只聚焦方向发现与验证，不试图一次解决整个人生。
-
-- 45题基础深度问卷与最多6道动态证据追问；
-- 10模块个人模型：约束、问题、偏好、准备度、资产、行动、决策、能量、机会、适应；
-- 困境、优势、约束、未知项与证据链报告；
-- 基于个人模型生成4—6条彼此不同的具体人生道路；
-- 每条路线同时展示现实日常、价值交换、公开人物参照、书籍原则、代价与停止条件；
-- 主线、支线、维护、修复四类任务；
-- 任务完成证据回流个人模型；
-- 六大方向Top10、共60张书籍原则卡；
-- 大模型强依赖的分层推理引擎；模型不可用时停止并明确提示，不生成规则替代报告。
-
-## 分层分析架构
-
-1. 结构层整理基础诊断信号、冲突、安全边界和原则候选，但不替代大模型生成用户结论。
-2. 证据层把回答拆为事实、行为、价值、历史和自我解释，并标注证据强弱。
-3. 八组底层信号用于分析现实、目标、意愿、资产、行动、决策、能量与可能性。
-4. 十模块个人模型把约束输出为地图、价值输出为画像、能力输出为证据矩阵、路径输出为机会集合。
-5. 模式与反证层交叉识别重复机制，明确已知事实、待验证假设和关键未知项。
-6. 优先级层按安全底线、最大瓶颈、最小验证和长期积累排序。
-7. 行动层审核任务结果对假设是支持还是削弱，再更新个人模型与路线。
-
-完整的当前产品边界与版本优先级见 `docs/current-product-constitution.md`。
-
-书籍原则是分析镜头和任务约束，不作为人格标签或万能处方。知识框架位于
-`app/lib/analysis-knowledge.ts`，60张可执行原则位于 `app/lib/principles.ts`。
-
-每轮产品修改都会记录在 `CHANGELOG.md`。
-
-## 本地运行
-
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
+```mermaid
+flowchart LR
+  A["经历与目标"] --> B["能力证据"] --> C["待验证假设"] --> D["小任务"] --> E["结果复盘"]
 ```
 
-打开 `http://localhost:3000`。
+## 快速开始
 
-## 接入兼容的推理模型
+用 Node.js 24 运行原则卡片检查。仓库包含分析逻辑和页面源码，启动完整网站还需要托管环境。
 
-在 `.env.local` 中填写：
-
-```env
-MODEL_API_KEY=你的Key
-MODEL_BASE_URL=https://api.deepseek.com
-MODEL_NAME=deepseek-v4-pro
+```sh
+npm ci
+node --test tests/principle-quality.test.mjs
 ```
 
-项目使用 OpenAI Chat Completions 兼容接口。切换兼容服务时，只需替换接口地址和模型名。Key 只保存在运行环境中，不进入浏览器和数据库；产品界面统一显示“人生重启推理引擎”，不展示底层供应商名称。
+用「我想从开发转向培训，每周能抽出四小时」作例子。对照 `app/lib/engine.ts` 和原则卡片，检查哪些经历能支持这个判断，再设计一次四小时内可完成的试讲。
 
-## 验证
+## 使用说明
 
-```bash
-npm run lint
-npx tsc --noEmit
-npm test
-```
+完整测试中 20 项通过，4 项受缺失文件影响。启动前需恢复 `.openai/hosting.json`、`build/sites-vite-plugin`、`.env.example` 和 `public/book-covers/`，并配置 Workers 绑定及模型服务。
+
+## 相关文件
+
+[docs/analysis-engine.md](docs/analysis-engine.md) · [app/lib/principles.ts](app/lib/principles.ts) · [app/restart-os.tsx](app/restart-os.tsx) · [WINDOWS-部署说明.md](WINDOWS-%E9%83%A8%E7%BD%B2%E8%AF%B4%E6%98%8E.md)

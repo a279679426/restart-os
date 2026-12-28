@@ -1,17 +1,29 @@
-# restart-os
+# Restart OS
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**AI-assisted reflection and direction planning prototype.**
+Work through a career decision using past experience as evidence. Turn an assumption into a small experiment, then use the result to revise the plan.
 
-Follow the local setup to explore the reflection flow and its layered analysis architecture.
+```mermaid
+flowchart LR
+  A["Experience"] --> B["Evidence"] --> C["Hypothesis"] --> D["Experiment"] --> E["Review"]
+```
 
-## Getting started
+## Quick start
 
-Use the npm scripts and local environment setup described in the original guide.
+Use Node.js 24 to check the principle cards. The analysis and page source are included. The full website needs the hosting environment.
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+```sh
+npm ci
+node --test tests/principle-quality.test.mjs
+```
 
-## Project entry point
+Try “I want to move from development into teaching and have four hours per week.” Follow `app/lib/engine.ts` and the principle cards to identify relevant evidence and design a trial lesson within that budget.
 
-[package.json](package.json)
+## Usage notes
+
+The full suite passed 20 tests. Four checks failed on missing files. Restore `.openai/hosting.json`, `build/sites-vite-plugin`, `.env.example` and `public/book-covers/` and configure Workers bindings and the model provider for a full deployment.
+
+## Files and resources
+
+[docs/analysis-engine.md](docs/analysis-engine.md) · [app/lib/principles.ts](app/lib/principles.ts) · [app/restart-os.tsx](app/restart-os.tsx) · [WINDOWS-部署说明.md](WINDOWS-%E9%83%A8%E7%BD%B2%E8%AF%B4%E6%98%8E.md)
