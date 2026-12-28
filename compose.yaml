@@ -1,0 +1,14 @@
+name: restart-os
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env.local
+    ports:
+      - "11155:11155"
+    volumes:
+      - restart_os_data:/app/data
+
+volumes:
+  restart_os_data:

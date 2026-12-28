@@ -1,0 +1,14 @@
+.git
+.DS_Store
+.env*
+!.env.example
+.dev.vars
+.next
+.vinext
+.wrangler
+node_modules
+outputs
+work
+data
+npm-debug.log*
+*.tsbuildinfo
