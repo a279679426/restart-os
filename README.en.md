@@ -1,6 +1,8 @@
 # Restart OS
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/restart-os.html)
+
+## How do I test a career change with a one-week experiment?
 
 Work through a career decision using past experience as evidence. Turn an assumption into a small experiment, then use the result to revise the plan.
 
